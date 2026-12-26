@@ -1,6 +1,7 @@
 """Configuración del proyecto. Todo lo sensible o variable llega por variables de entorno."""
 
 import os
+from decimal import Decimal
 from pathlib import Path
 
 import dj_database_url
@@ -40,6 +41,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     "inventario",
+    "ventas",
 ]
 
 MIDDLEWARE = [
@@ -110,13 +112,17 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_RATES": {"inicio_sesion": "10/min"},
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
+# Se guarda en cada venta, así que un cambio no altera las anteriores.
+PORCENTAJE_IVA = Decimal(os.environ.get("PORCENTAJE_IVA", "15"))
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "Kardex API",
-    "DESCRIPTION": "Control de inventario con historial de movimientos.",
-    "VERSION": "0.1.0",
+    "DESCRIPTION": "Inventario con historial de movimientos y ventas con IVA.",
+    "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
 

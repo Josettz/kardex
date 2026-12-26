@@ -10,3 +10,5 @@ staticfiles/
 .idea/
 .vscode/
 .claude/
+node_modules/
+frontend/dist/
