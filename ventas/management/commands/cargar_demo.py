@@ -30,6 +30,7 @@ CLIENTES = [
     ("Transportes Demo S. A.", "0990000000001", "compras@example.com", "0990000003"),
 ]
 PERMISOS = [
+    "add_categoria",
     "add_cliente",
     "change_cliente",
     "add_movimiento",

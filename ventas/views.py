@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.conf import settings
 from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, permissions, viewsets
@@ -13,7 +14,13 @@ from inventario.views import BorradoProtegidoMixin
 
 from .models import Cliente, Venta
 from .reportes import resumen
-from .serializers import ClienteSerializer, PeriodoSerializer, ResumenSerializer, VentaSerializer
+from .serializers import (
+    ClienteSerializer,
+    ConfiguracionSerializer,
+    PeriodoSerializer,
+    ResumenSerializer,
+    VentaSerializer,
+)
 from .servicios import VentaInvalida, anular_venta
 
 
@@ -56,6 +63,17 @@ class VentaViewSet(
         except (MovimientoInvalido, VentaInvalida) as error:
             raise ValidationError({"detail": str(error)}) from error
         return Response(self.get_serializer(self.get_object()).data)
+
+
+class ConfiguracionView(APIView):
+    """Valores que la interfaz necesita para mostrar un total estimado."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    @extend_schema(responses=ConfiguracionSerializer)
+    def get(self, request):
+        datos = {"porcentaje_iva": settings.PORCENTAJE_IVA}
+        return Response(ConfiguracionSerializer(datos).data)
 
 
 class ResumenView(APIView):

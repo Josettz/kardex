@@ -21,9 +21,11 @@ services:
       HTTPS_ONLY: ${HTTPS_ONLY:-true}
       SECRET_KEY: ${SECRET_KEY:?Copia .env.example a .env}
       ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      PORCENTAJE_IVA: ${PORCENTAJE_IVA:-15}
       DATABASE_URL: postgres://kardex:${POSTGRES_PASSWORD}@db:5432/kardex
     ports:
-      - "127.0.0.1:8010:8000"
+      - "127.0.0.1:${PUERTO:-8010}:8000"
     depends_on:
       db:
         condition: service_healthy

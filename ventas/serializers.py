@@ -55,6 +55,10 @@ class VentaSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({"detail": str(error)}) from error
 
 
+class ConfiguracionSerializer(serializers.Serializer):
+    porcentaje_iva = serializers.DecimalField(max_digits=5, decimal_places=2)
+
+
 class VentasDelDiaSerializer(serializers.Serializer):
     fecha = serializers.DateField()
     total = serializers.DecimalField(max_digits=12, decimal_places=2)

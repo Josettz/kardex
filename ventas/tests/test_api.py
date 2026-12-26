@@ -124,3 +124,8 @@ def test_cargar_demo_solo_con_base_vacia(db, monkeypatch):
     assert Producto.objects.con_stock_bajo().exists()
     with pytest.raises(CommandError):
         call_command("cargar_demo")
+
+
+def test_configuracion_informa_el_iva_vigente(cliente, usuario, settings):
+    settings.PORCENTAJE_IVA = Decimal("12")
+    assert cliente(usuario).get("/api/configuracion/").data == {"porcentaje_iva": "12.00"}

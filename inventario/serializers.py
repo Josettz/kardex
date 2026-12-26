@@ -30,11 +30,22 @@ class ProductoSerializer(serializers.ModelSerializer):
 
 
 class MovimientoSerializer(serializers.ModelSerializer):
+    producto_nombre = serializers.CharField(source="producto.nombre", read_only=True)
     usuario = serializers.CharField(source="usuario.username", read_only=True)
 
     class Meta:
         model = Movimiento
-        fields = ["id", "producto", "tipo", "cantidad", "saldo", "motivo", "usuario", "creado"]
+        fields = [
+            "id",
+            "producto",
+            "producto_nombre",
+            "tipo",
+            "cantidad",
+            "saldo",
+            "motivo",
+            "usuario",
+            "creado",
+        ]
         read_only_fields = ["saldo", "creado"]
 
     def create(self, validated_data):

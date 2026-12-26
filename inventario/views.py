@@ -23,6 +23,7 @@ class BorradoProtegidoMixin:
 class CategoriaViewSet(BorradoProtegidoMixin, viewsets.ModelViewSet):
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
+    pagination_class = None  # Son pocas y la interfaz las muestra todas en una lista.
     search_fields = ["nombre"]
 
 
@@ -48,7 +49,7 @@ class MovimientoViewSet(
 ):
     """El kardex solo admite crear y consultar; no hay edición ni borrado."""
 
-    queryset = Movimiento.objects.select_related("usuario")
+    queryset = Movimiento.objects.select_related("producto", "usuario")
     serializer_class = MovimientoSerializer
     filterset_fields = ["producto", "tipo"]
     ordering_fields = ["creado"]
