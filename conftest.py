@@ -3,6 +3,7 @@ from django.contrib.auth.models import Permission, User
 from rest_framework.test import APIClient
 
 from inventario.models import Categoria, Producto
+from ventas.models import Cliente
 
 
 @pytest.fixture
@@ -45,3 +46,15 @@ def producto(db):
         stock=10,
         stock_minimo=3,
     )
+
+
+@pytest.fixture
+def vendedor(db):
+    usuario = User.objects.create_user("vendedor")
+    usuario.user_permissions.add(Permission.objects.get(codename="add_venta"))
+    return usuario
+
+
+@pytest.fixture
+def comprador(db):
+    return Cliente.objects.create(nombre="María Ejemplo", identificacion="1710034065")

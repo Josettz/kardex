@@ -1,12 +1,14 @@
 """Configuración del proyecto. Todo lo sensible o variable llega por variables de entorno."""
 
 import os
+from decimal import Decimal
 from pathlib import Path
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND = BASE_DIR / "frontend" / "dist"  # Lo genera «npm run build».
 
 
 def env_bool(nombre, defecto=False):
@@ -40,6 +42,7 @@ INSTALLED_APPS = [
     "django_filters",
     "drf_spectacular",
     "inventario",
+    "ventas",
 ]
 
 MIDDLEWARE = [
@@ -59,6 +62,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [FRONTEND],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -94,6 +98,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [FRONTEND] if FRONTEND.exists() else []
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
@@ -110,13 +115,17 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    "DEFAULT_THROTTLE_RATES": {"inicio_sesion": "10/min"},
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
 
+# Se guarda en cada venta, así que un cambio no altera las anteriores.
+PORCENTAJE_IVA = Decimal(os.environ.get("PORCENTAJE_IVA", "15"))
+
 SPECTACULAR_SETTINGS = {
     "TITLE": "Kardex API",
-    "DESCRIPTION": "Control de inventario con historial de movimientos.",
-    "VERSION": "0.1.0",
+    "DESCRIPTION": "Inventario con historial de movimientos y ventas con IVA.",
+    "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
 
