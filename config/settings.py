@@ -127,3 +127,9 @@ if not DEBUG:
     CSRF_COOKIE_SECURE = HTTPS_ONLY
     SECURE_SSL_REDIRECT = HTTPS_ONLY
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    # HSTS: el navegador recuerda usar solo HTTPS. Empieza en 1 hora porque no se puede
+    # revertir antes de que venza; súbelo (p. ej. 31536000) cuando el dominio sea estable.
+    SECURE_HSTS_SECONDS = int(os.environ.get("HSTS_SECONDS", "3600")) if HTTPS_ONLY else 0
+    # Afectan a todo el dominio, así que hay que pedirlos de forma explícita.
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool("HSTS_SUBDOMAINS")
+    SECURE_HSTS_PRELOAD = env_bool("HSTS_PRELOAD")
