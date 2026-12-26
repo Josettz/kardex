@@ -33,6 +33,16 @@ docker compose exec web python manage.py createsuperuser
 - Documentación interactiva: http://localhost:8010/api/docs/
 - Administración: http://localhost:8010/admin/
 
+### Producción
+
+Con `DEBUG=false`, la aplicación exige `SECRET_KEY`, redirige a HTTPS y activa HSTS.
+
+| Variable | Por defecto | Uso |
+|---|---|---|
+| `HSTS_SECONDS` | `3600` | Segundos que el navegador recuerda usar solo HTTPS |
+| `HSTS_SUBDOMAINS` | `false` | Extiende HSTS a los subdominios |
+| `HSTS_PRELOAD` | `false` | Permite solicitar la lista de precarga de los navegadores |
+
 ## API
 
 | Método | Ruta | Descripción |
